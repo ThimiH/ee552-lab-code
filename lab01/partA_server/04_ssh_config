@@ -1,0 +1,17 @@
+# File: ~/.ssh/config   (on YOUR LAPTOP - replace eXXyyy with your username)
+
+Host vlsilab
+    HostName 192.248.40.216
+    Port 22651
+    User eXXyyy
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    ServerAliveInterval 60
+
+Host vlsilab-local
+    HostName 10.40.16.141
+    Port 22651
+    User eXXyyy
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    ServerAliveInterval 60

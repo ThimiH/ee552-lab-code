@@ -1,0 +1,29 @@
+* ================================================================
+*  EE552 Lab 1 - NAND2 test stimulus
+*  Appended to the netlist extracted by Magic (see the lab sheet)
+* ================================================================
+.include ami05.txt
+.option scale=0.3u
+
+* Supply (labels in your layout must be VDD and GND)
+Vpower VDD 0 3.3
+
+* Inputs: A and B sweep through 00, 10, 01, 11
+VA A 0 pulse(0 3.3 0.5n 50p 50p 1n 2n)
+VB B 0 pulse(0 3.3 1.5n 50p 50p 3n 6n)
+
+* Load on the output (about one gate input + wire)
+CL Y 0 10f
+
+.tran 1p 4.2n
+
+* Propagation delays measured at 50 % of VDD
+.measure tran tphl TRIG v(A) VAL=1.65 RISE=2 TARG v(Y) VAL=1.65 FALL=1
+.measure tran tplh TRIG v(A) VAL=1.65 FALL=2 TARG v(Y) VAL=1.65 RISE=1
+
+.control
+run
+plot v(A) v(B)+4 v(Y)+8
+.endc
+
+.end
